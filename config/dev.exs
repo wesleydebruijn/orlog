@@ -1,7 +1,20 @@
 import Config
 
+port_free? = fn port ->
+  case :gen_tcp.listen(port, ip: {127, 0, 0, 1}, reuseaddr: true) do
+    {:ok, socket} -> :gen_tcp.close(socket) == :ok
+    {:error, _reason} -> false
+  end
+end
+
+port =
+  case System.get_env("PORT") do
+    nil -> Enum.find(4000..4099, 4000, port_free?)
+    port -> String.to_integer(port)
+  end
+
 config :orlog, OrlogWeb.Endpoint,
-  http: [ip: {127, 0, 0, 1}, port: 4000],
+  http: [ip: {127, 0, 0, 1}, port: port],
   check_origin: false,
   code_reloader: true,
   debug_errors: true,
