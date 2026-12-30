@@ -1,0 +1,7 @@
+scripts:
+  setup: |
+    set -e
+    mix deps.get
+    mix compile
+    mix assets.build
+setupAgentStartupPolicy: wait-for-setup

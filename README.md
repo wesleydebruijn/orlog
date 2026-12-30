@@ -48,6 +48,9 @@ Then open http://localhost:4000 and press **New game**. Share the game URL
 The dev server downloads esbuild on first run, then rebuilds assets and reloads the
 browser when files change.
 
+If port 4000 is taken, for example by another worktree, the dev server uses the next
+free port and prints its URL on startup. Set `PORT` to choose one yourself.
+
 ### Playing against yourself
 
 Your player id is stored in `localStorage`, so two tabs in the same browser would be
